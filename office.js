@@ -85,6 +85,8 @@ var cooler = new THREE.Group();
 var cb = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.1, 0.6), mat(0xf7f9fc)); cb.position.y = 0.55; cooler.add(cb);
 var cw = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.55, 14), glass(0x8fd0ff, 0.55)); cw.position.y = 1.38; cooler.add(cw);
 cooler.position.set(-8.3, 0, -2.4); scene.add(cooler);
+var decor = (typeof window.buildOfficeDecor === 'function') ? window.buildOfficeDecor(scene) : null;
+
 
 // ---------- textures ----------
 function makeCanvas(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
@@ -108,7 +110,7 @@ function drawCode(t) {
 var chartCv = makeCanvas(128, 80), chartG = chartCv.getContext('2d'), chartTex = new THREE.CanvasTexture(chartCv);
 var candles = []; var px = 40;
 for (i = 0; i < 18; i++) { var o = px; px += (Math.random() - 0.48) * 8; candles.push([o, px]); }
-var osirisStopped = false;
+var tradingStopped = false;
 function drawChart(t) {
   chartG.fillStyle = '#0d1a2e'; chartG.fillRect(0, 0, 128, 80);
   if (Math.random() < 0.3) { var last = candles[candles.length - 1][1]; candles.shift(); candles.push([last, last + (Math.random() - 0.48) * 8]); }
@@ -118,7 +120,7 @@ function drawChart(t) {
     chartG.fillStyle = c[1] >= c[0] ? '#4ade80' : '#f87171';
     chartG.fillRect(6 + i * 6.6, Math.min(y0, y1), 4, Math.max(2, Math.abs(y1 - y0)));
   });
-  if (osirisStopped) { chartG.fillStyle = 'rgba(0,0,0,.45)'; chartG.fillRect(0, 0, 128, 80); chartG.fillStyle = '#ffb4b4'; chartG.font = 'bold 18px sans-serif'; chartG.fillText('STOP', 40, 46); }
+  if (tradingStopped) { chartG.fillStyle = 'rgba(0,0,0,.45)'; chartG.fillRect(0, 0, 128, 80); chartG.fillStyle = '#ffb4b4'; chartG.font = 'bold 18px sans-serif'; chartG.fillText('STOP', 40, 46); }
   chartTex.needsUpdate = true;
 }
 drawCode(0); drawChart(0);
@@ -217,7 +219,8 @@ function makeDesk() {
 
 // ---------- layout ----------
 var SLOTS = [[-5.5, -4.2], [0, -4.2], [5.5, -4.2], [-5.5, 0.6], [0, 0.6], [5.5, 0.6], [-5.5, 5.2], [0, 5.2], [5.5, 5.2]];
-var PREFERRED = {osiris: 5, mimamori: 2, grokbot: 1, nojiru: 0, voice: 3, mail: 4, keiri: 6, shohin: 7, taisoseikei: 8};
+// オシリス (slot 2) and オシリス見守り (slot 5) share the right-side team pod
+var PREFERRED = {osiris: 2, mimamori: 5, grokbot: 1, nojiru: 0, voice: 3, mail: 4, keiri: 6, shohin: 7};
 var agents = {};       // key -> agent
 var state = FALLBACK;
 
@@ -227,7 +230,9 @@ function slotFor(key, used) {
   for (var i = 0; i < 30; i++) if (!used[i]) return i;
   return 0;
 }
+var TEAM = {2: [5.5, -3.9], 5: [5.5, 0.9]};
 function slotPos(i) {
+  if (TEAM[i]) return TEAM[i];
   if (i < SLOTS.length) return SLOTS[i];
   return [-9 + (i - 9) * 3, 6.6];
 }
@@ -245,12 +250,14 @@ function ensureAgents(bots) {
       var p = slotPos(slot);
       var unit = new THREE.Group(); unit.position.set(p[0], 0, p[1]); unit.rotation.y = -3 * Math.PI / 4; scene.add(unit);
       unit.add(desk.group);
+      if (decor) unit.add(decor.deskTemplate.clone(true));
       ch.group.position.set(0, 0, 0.95); ch.group.rotation.y = Math.PI; unit.add(ch.group);
       var tag = new THREE.Sprite(new THREE.SpriteMaterial({transparent: true, depthWrite: false, depthTest: false}));
       tag.scale.set(3.0, 0.75, 1); tag.position.set(p[0] - 0.62, 3.05, p[1] - 0.62); tag.renderOrder = 10; scene.add(tag);
       var zz = []; for (var j = 0; j < 3; j++) { var z = textSprite('Z', '#7b8cff', 0.35); z.visible = false; scene.add(z); zz.push(z); }
       var lamp = new THREE.PointLight(new THREE.Color(b.color || '#7f8ca3'), 0, 3.2); lamp.position.set(p[0] - 0.3, 1.9, p[1] - 0.3); scene.add(lamp);
-      if (b.key === 'osiris') { desk.screenMat.map = chartTex; }
+      if (b.key === 'mimamori') { desk.screenMat.map = chartTex; }
+      if (b.key === 'osiris') { desk.screenMat.map = chatTex; }
       a = agents[b.key] = {key: b.key, slot: slot, unit: unit, desk: desk, ch: ch, tag: tag, zz: zz, lamp: lamp, phase: Math.random() * 10, base: p, st: null};
     }
     if (a.st !== b.state || a.note !== b.note || a.name !== b.name) {
@@ -260,21 +267,76 @@ function ensureAgents(bots) {
       a.st = b.state; a.note = b.note; a.name = b.name;
       var sm = a.desk.screenMat;
       if (b.key !== 'osiris') sm.map = b.state === 'working' ? codeTex : null;
-      sm.color.set(b.state === 'working' ? 0xffffff : (b.state === 'sleeping' ? 0x111522 : (b.key === 'osiris' ? 0xffffff : 0x5a78b8)));
-      if (b.key === 'osiris' && b.state === 'sleeping') sm.color.set(0x111522);
+      var lit = (b.key === 'mimamori' || b.key === 'osiris');
+      sm.color.set(b.state === 'working' || lit ? 0xffffff : (b.state === 'sleeping' ? 0x111522 : 0x5a78b8));
+      if (lit && b.state === 'sleeping') sm.color.set(0x111522);
       sm.needsUpdate = true;
       a.ch.mat.opacity = b.state === 'sleeping' ? 0.72 : 0.92;
       a.lamp.intensity = b.state === 'working' ? 0.9 : 0;
       a.zz.forEach(function (z) { z.visible = b.state === 'sleeping'; });
     }
-    if (b.key === 'osiris') osirisStopped = b.note === '取引停止中';
+    if (b.key === 'osiris') tradingStopped = b.note === '取引停止中';
   });
+  updateTeam();
   Object.keys(agents).forEach(function (k) {   // removed bots
     if (present[k]) return;
     var a = agents[k];
     [a.unit, a.tag, a.lamp].concat(a.zz).forEach(function (o) { scene.remove(o); });
     delete agents[k];
   });
+}
+
+
+// オシリス's screen: chat with パトラ (Muse) — the contact window
+var chatCv = makeCanvas(128, 80), chatG = chatCv.getContext('2d'), chatTex = new THREE.CanvasTexture(chatCv);
+var chatStep = 0;
+function drawChat(t) {
+  chatG.fillStyle = '#fff4f9'; chatG.fillRect(0, 0, 128, 80);
+  chatG.fillStyle = '#ffd6e8'; chatG.fillRect(0, 0, 128, 13);
+  chatG.fillStyle = '#c2185b'; chatG.font = 'bold 9px sans-serif'; chatG.fillText('♥ パトラ (Muse)', 5, 10);
+  var n = 3 + (Math.floor(t / 4) % 3);
+  for (var i = 0; i < n; i++) {
+    var left = i % 2 === 0, y = 18 + i * 12;
+    chatG.fillStyle = left ? '#ffffff' : '#ffc2dc';
+    var w = 40 + (i * 17) % 30, x = left ? 6 : 122 - w;
+    roundRect(chatG, x, y, w, 9, 4); chatG.fill();
+    chatG.fillStyle = left ? '#d8c3cf' : '#e88fb4';
+    chatG.fillRect(x + 5, y + 3, w - 12, 3);
+  }
+  chatTex.needsUpdate = true;
+}
+drawChat(0);
+
+// ---------- オシリス班 team pod ----------
+var team = {sign: null, built: false};
+function teamSignTexture() {
+  var cv = makeCanvas(512, 128), g = cv.getContext('2d');
+  roundRect(g, 6, 10, 500, 100, 40);
+  var gr = g.createLinearGradient(0, 0, 512, 0); gr.addColorStop(0, 'rgba(255,226,200,.92)'); gr.addColorStop(1, 'rgba(255,214,232,.92)');
+  g.fillStyle = gr; g.fill(); g.lineWidth = 6; g.strokeStyle = '#e0473f'; g.stroke();
+  g.textAlign = 'center'; g.fillStyle = '#a3261f'; g.font = 'bold 50px "Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif';
+  g.fillText('⚑ オシリス班', 256, 76);
+  var t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; return t;
+}
+function buildTeamPod() {
+  if (team.built) return;
+  team.built = true;
+  var D = Math.PI / 4;
+  // shared tinted glass partition behind the pair (runs along the diagonal between the two desks)
+  var px = 5.5 - 1.55, pz = -1.5;
+  var p = new THREE.Mesh(new THREE.BoxGeometry(6.2, 1.25, 0.05), new THREE.MeshStandardMaterial({color: 0xffb38a, transparent: true, opacity: 0.42, roughness: 0.08, metalness: 0.15, depthWrite: false, side: THREE.DoubleSide}));
+  p.position.set(px, 0.65, pz); p.rotation.y = Math.PI / 2; scene.add(p);
+  var e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(6.2, 1.25, 0.05)), new THREE.LineBasicMaterial({color: 0xd9644a, transparent: true, opacity: 0.9}));
+  p.add(e);
+  team.sign = new THREE.Sprite(new THREE.SpriteMaterial({map: teamSignTexture(), transparent: true, depthTest: false}));
+  team.sign.scale.set(2.2, 0.55, 1); team.sign.renderOrder = 11; scene.add(team.sign);
+}
+function updateTeam() {
+  var o = agents.osiris, m = agents.mimamori;
+  if (!o || !m) { if (team.sign) team.sign.visible = false; return; }
+  buildTeamPod();
+  team.sign.visible = true;
+  team.sign.position.set((o.base[0] + m.base[0]) / 2 - 1.55, 1.95, (o.base[1] + m.base[1]) / 2);
 }
 
 // ---------- Muse / パトラ outside ----------
@@ -299,6 +361,7 @@ function patraTag(m) {
 }
 
 var letters = [];
+var handoffTurn = 0;
 function sendLetter() {
   var target = agents.osiris;
   if (!target) return;
@@ -474,7 +537,7 @@ function animate(now) {
   camera.position.set(ZERO.x + Math.sin(ang) * camDist * 0.7, camDist * 0.78, ZERO.z + Math.cos(ang) * camDist * 0.7);
   camera.lookAt(ZERO);
 
-  if (now - lastScreen > 200) { lastScreen = now; drawCode(t); if (Math.random() < 0.5) drawChart(t); }
+  if (now - lastScreen > 200) { lastScreen = now; drawCode(t); drawChat(t); if (Math.random() < 0.5) drawChart(t); if (decor) decor.tick(now); }
 
   Object.keys(agents).forEach(function (k) {
     var a = agents[k], c = a.ch, ph = t + a.phase;
@@ -507,6 +570,9 @@ function animate(now) {
       c.group.rotation.y = Math.PI + Math.sin(ph * 0.25) * 0.25;
     }
     if (a.st !== 'idle') c.group.rotation.y = Math.PI;
+    if (handoffTurn && now < handoffTurn && (k === 'osiris' || k === 'mimamori')) {
+      c.group.rotation.y = Math.PI + (k === 'osiris' ? 1.1 : -1.1);   // turn toward teammate
+    }
     if (a.st !== 'idle') c.headPivot.rotation.y = 0;
     a.desk.phone.rotation.z = 0; a.desk.phone.position.y = 1.03;
   });
@@ -528,7 +594,18 @@ function animate(now) {
     var L = letters[i]; if (!STILL) L.t += 1 / FPS / 3.2;
     var u = Math.min(1, L.t), a1 = L.from.clone().lerp(L.mid, u), a2 = L.mid.clone().lerp(L.to, u);
     L.s.position.copy(a1.lerp(a2, u)); L.s.material.rotation = Math.sin(u * 12) * 0.2;
-    if (u >= 1) { popHearts(L.to); if (audioOk) chime(0.6); scene.remove(L.s); L.s.material.dispose(); letters.splice(i, 1); }
+    if (u >= 1) {
+      if (!L.hop) { popHearts(L.to); if (audioOk) chime(0.6); }
+      var m = agents.mimamori;
+      if (!L.hop && agents.osiris && m) {   // オシリス forwards it to オシリス見守り
+        var f2 = L.to.clone(); f2.y += 0.2;
+        var t2 = new THREE.Vector3(m.base[0] - 0.35, 1.45, m.base[1] - 0.35);
+        var m2 = f2.clone().lerp(t2, 0.5); m2.y += 1.6;
+        letters.push({s: L.s, from: f2, mid: m2, to: t2, t: 0, hop: true});
+        handoffTurn = performance.now() + 2500;
+      } else { scene.remove(L.s); L.s.material.dispose(); }
+      letters.splice(i, 1);
+    }
   }
   for (i = pops.length - 1; i >= 0; i--) {
     var P = pops[i]; P.life -= 1 / FPS; P.s.position.addScaledVector(P.v, 1 / FPS); P.v.y -= 0.6 / FPS; P.s.material.opacity = Math.max(0, P.life / 1.4);
