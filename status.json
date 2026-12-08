@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-08T11:49:36+09:00",
+ "generated_at": "2026-12-08T12:16:03+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-08T11:49:27+09:00",
+   "last_active": "2026-12-08T12:16:02+09:00",
    "note": ""
   },
   {
@@ -27,7 +27,7 @@
     "shape": "tablet",
     "color": "green"
    },
-   "state": "working",
+   "state": "idle",
    "last_active": "2026-12-08T11:09:52+09:00",
    "note": ""
   },
@@ -83,8 +83,8 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "idle",
-   "last_active": "2026-12-08T08:51:48+09:00",
+   "state": "working",
+   "last_active": "2026-12-08T11:51:56+09:00",
    "note": ""
   },
   {
@@ -127,9 +127,9 @@
   "pct": 13.9
  },
  "usage": {
-  "percent": 12.2,
+  "percent": 16.2,
   "reset": "2026-12-15T07:21:00+09:00",
-  "checked": "2026-12-08T11:13:00+09:00"
+  "checked": "2026-12-08T12:16:01+09:00"
  },
  "order": [
   "grokbot",
@@ -152,6 +152,18 @@
    "t": "11:13",
    "who": "使用量節約経理",
    "key": "keiri",
+   "text": "が作業を開始"
+  },
+  {
+   "t": "12:16",
+   "who": "使用量節約経理",
+   "key": "keiri",
+   "text": "がひと休み"
+  },
+  {
+   "t": "12:16",
+   "who": "オシリス",
+   "key": "osiris",
    "text": "が作業を開始"
   }
  ]
