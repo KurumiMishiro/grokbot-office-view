@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-08T10:49:46+09:00",
+ "generated_at": "2026-12-08T11:26:55+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-08T10:49:32+09:00",
+   "last_active": "2026-12-08T11:24:39+09:00",
    "note": ""
   },
   {
@@ -27,8 +27,8 @@
     "shape": "tablet",
     "color": "green"
    },
-   "state": "idle",
-   "last_active": "2026-12-01T11:11:52+09:00",
+   "state": "working",
+   "last_active": "2026-12-08T11:09:52+09:00",
    "note": ""
   },
   {
@@ -39,10 +39,10 @@
    "zone": "RESEARCH AND SHOPPING",
    "avatar": {
     "shape": "house",
-    "color": "cyan"
+    "color": "gray"
    },
    "state": "sleeping",
-   "last_active": "2026-11-12T16:51:50+09:00",
+   "last_active": "2026-12-08T11:16:35+09:00",
    "note": ""
   },
   {
@@ -67,7 +67,7 @@
    "zone": "MAIL AND ADMIN",
    "avatar": {
     "shape": "square",
-    "color": "gray"
+    "color": "cyan"
    },
    "state": "idle",
    "last_active": "2026-12-08T02:25:02+09:00",
@@ -76,7 +76,7 @@
   {
    "key": "osiris",
    "name": "オシリス",
-   "role": "金融・自動売買",
+   "role": "パトラ窓口",
    "color": "#e0473f",
    "zone": "OSIRIS TRADING TEAM",
    "avatar": {
@@ -90,7 +90,7 @@
   {
    "key": "mimamori",
    "name": "オシリス見守り",
-   "role": "見守り",
+   "role": "自動売買オペレーター",
    "color": "#f08a24",
    "zone": "OSIRIS TRADING TEAM",
    "avatar": {
@@ -132,6 +132,12 @@
    "who": "GrokBot Office",
    "key": "",
    "text": "が開店しました"
+  },
+  {
+   "t": "11:13",
+   "who": "使用量節約経理",
+   "key": "keiri",
+   "text": "が作業を開始"
   }
  ]
 }
