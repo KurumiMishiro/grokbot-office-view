@@ -4,28 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1020">
 <title>GrokBot Office</title>
 <style>
-  html,body{margin:0;height:100%;overflow:hidden;background:#dfe9f7;font-family:"Yu Gothic UI","Hiragino Sans","Noto Sans JP",sans-serif;-webkit-user-select:none;user-select:none}
-  #c{position:fixed;inset:0;width:100%;height:100%;display:block}
-  #hud{position:fixed;top:14px;right:16px;min-width:210px;max-width:46vw;padding:10px 14px;border-radius:14px;
-       background:rgba(255,255,255,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-       border:1px solid rgba(255,255,255,.7);box-shadow:0 4px 18px rgba(60,80,140,.15);color:#2b3550;font-size:12.5px;line-height:1.55}
-  #hud b{font-size:14px;letter-spacing:.04em}
-  #hud .row{display:flex;flex-wrap:wrap;gap:4px 10px}
-  #hud .muse{color:#d0407f}
-  #hud .dim{opacity:.7}
-  #snd{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);padding:10px 18px;border-radius:999px;border:0;
-       background:rgba(255,120,170,.85);color:#fff;font-size:14px;box-shadow:0 4px 14px rgba(200,60,120,.3);display:none;cursor:pointer}
-  @media (max-width:600px){#hud{top:auto;bottom:12px;right:10px;left:10px;max-width:none;font-size:12px}#snd{bottom:auto;top:16px}}
+  :root{--bg:#0b1020;--panel:#111a2e;--line:#22304d;--text:#e6ecff;--sub:#8e9bbd}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:"Yu Gothic UI","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+  body{display:flex;overflow:hidden}
+  #stage{position:relative;flex:1;min-width:0;height:100%}
+  #c{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #top{position:absolute;left:18px;top:14px;right:18px;pointer-events:none}
+  #title{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+  #title .logo{width:22px;height:22px;border-radius:7px;background:conic-gradient(#5b8cff,#ff6fae,#4ade80,#fbbf24,#5b8cff)}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:12px;color:var(--sub)}
+  .chip b{color:var(--text);font-weight:600}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+  #chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  #legend{position:absolute;left:16px;bottom:16px;display:grid;grid-template-columns:auto auto;gap:6px 18px;padding:10px 14px;border-radius:12px;background:rgba(17,26,46,.85);border:1px solid var(--line);font-size:12px;color:var(--sub);pointer-events:none}
+  #legend span{display:flex;align-items:center;gap:7px}
+  #mode{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);pointer-events:none}
+  aside{width:340px;flex:none;height:100%;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;overflow:hidden}
+  .head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:600}
+  .head .me{width:26px;height:26px;border-radius:50%;background:#ff6fae;display:grid;place-items:center;font-size:13px;color:#fff}
+  .sec{margin:12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02)}
+  .sec h3{margin:0;padding:12px 14px 6px;font-size:13px;color:var(--sub);font-weight:600;display:flex;justify-content:space-between}
+  .member{display:flex;gap:11px;padding:8px 14px;align-items:center}
+  .member img{width:30px;height:30px;border-radius:50%;flex:none}
+  .member .nm{font-size:13.5px;font-weight:600}
+  .member .rl{font-size:11px;color:var(--sub);margin-left:6px;font-weight:400}
+  .member .act{font-size:11.5px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .member .st{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--sub);white-space:nowrap}
+  .member .info{min-width:0;flex:1}
+  #feed{flex:1;min-height:0;display:flex;flex-direction:column}
+  #feedList{overflow:hidden;padding:2px 14px 10px}
+  .ev{display:flex;gap:10px;font-size:12px;padding:6px 0;color:var(--sub);align-items:flex-start}
+  .ev .t{width:42px;flex:none;color:#6f7ca0}
+  .ev .w{color:var(--text);font-weight:600}
+  #snd{position:absolute;left:50%;top:70px;transform:translateX(-50%);padding:9px 16px;border-radius:999px;border:0;background:#ff6fae;color:#fff;font-size:13px;display:none;cursor:pointer;pointer-events:auto}
+  @media (max-width:760px){
+    body{display:block;overflow:auto;height:auto}
+    #stage{height:60vh;min-height:420px}
+    aside{width:auto;height:auto;border-left:0;border-top:1px solid var(--line)}
+    #legend{display:none}
+    #mode{bottom:10px}
+    #feedList{overflow:visible}
+  }
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<div id="hud"><b>GrokBot Office</b><div id="hudBody" class="dim">読み込み中…</div></div>
-<button id="snd">🔊 タップでオフィスの音を出す</button>
+<div id="stage">
+  <canvas id="c"></canvas>
+  <div id="top">
+    <div id="title"><span class="logo"></span><span>Mishiro's GrokBot Office</span></div>
+    <div id="chips"></div>
+  </div>
+  <div id="legend"></div>
+  <div id="mode"><span class="chip" id="modeChip"></span></div>
+  <button id="snd">🔊 タップでオフィスの音を出す</button>
+</div>
+<aside>
+  <div class="head"><span class="me">M</span><span>Mishiro</span><span class="chip" style="margin-left:auto" id="upd"></span></div>
+  <div class="sec" id="team"><h3><span id="teamTitle">Team</span></h3><div id="teamList"></div></div>
+  <div class="sec" id="feed"><h3><span>Activity</span><span id="feedNote"></span></h3><div id="feedList"></div></div>
+</aside>
 <script src="three.min.js"></script>
-<script src="decor.js"></script>
-<script src="office.js"></script>
+<script src="audio.js"></script>
+<script src="office2.js"></script>
 </body>
 </html>
