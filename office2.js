@@ -321,8 +321,14 @@ function drawKpi() {
     g.fillText('¥' + a.jpy.toLocaleString('ja-JP'), 40, 215);
     g.fillStyle = '#cdd6f4'; g.font = '600 36px ' + FONT; g.fillText('現在 ' + a.pct.toFixed(1) + '%', 40, 290);
   } else if (a && typeof a.pct === 'number') {
-    g.fillStyle = '#4ade80'; g.font = '800 140px ' + FONT;
-    g.fillText('現在 ' + a.pct.toFixed(1) + '%', 40, 230);
+    // public / phone view (no amount): two lines  「現在」 / 「○○.○%」, auto-fit so "100.0%" stays inside with margin
+    var maxW = w - 40 - 48;
+    g.fillStyle = '#cdd6f4'; g.font = '700 58px ' + FONT;
+    g.fillText('現在', 40, 160);
+    var txt = a.pct.toFixed(1) + '%', size = 176;
+    do { g.font = '800 ' + size + 'px ' + FONT; if (g.measureText(txt).width <= maxW) break; size -= 4; } while (size > 60);
+    g.fillStyle = '#4ade80';
+    g.fillText(txt, 40, 306);
   } else {
     g.fillStyle = '#6b7aa0'; g.font = '700 70px ' + FONT; g.fillText('— 集計待ち —', 40, 210);
   }
