@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-08T20:43:07+09:00",
+ "generated_at": "2026-12-08T21:16:09+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -13,8 +13,8 @@
     "shape": "blob",
     "color": "black"
    },
-   "state": "idle",
-   "last_active": "2026-12-08T18:59:09+09:00",
+   "state": "working",
+   "last_active": "2026-12-08T21:16:06+09:00",
    "note": ""
   },
   {
@@ -83,8 +83,8 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "idle",
-   "last_active": "2026-12-08T17:50:19+09:00",
+   "state": "working",
+   "last_active": "2026-12-08T20:46:20+09:00",
    "note": ""
   },
   {
@@ -127,9 +127,9 @@
   "pct": 13.9
  },
  "usage": {
-  "percent": 17.4,
+  "percent": 17.8,
   "reset": "2026-12-15T07:21:00+09:00",
-  "checked": "2026-12-08T18:18:37+09:00"
+  "checked": "2026-12-08T21:16:05+09:00"
  },
  "order": [
   "grokbot",
@@ -142,18 +142,6 @@
   "nojiru"
  ],
  "activity": [
-  {
-   "t": "12:16",
-   "who": "使用量節約経理",
-   "key": "keiri",
-   "text": "がひと休み"
-  },
-  {
-   "t": "12:16",
-   "who": "オシリス",
-   "key": "osiris",
-   "text": "が作業を開始"
-  },
   {
    "t": "12:38",
    "who": "オシリス",
@@ -213,6 +201,18 @@
    "who": "オシリス",
    "key": "osiris",
    "text": "がひと休み"
+  },
+  {
+   "t": "21:16",
+   "who": "GrokBot",
+   "key": "grokbot",
+   "text": "が作業を開始"
+  },
+  {
+   "t": "21:16",
+   "who": "オシリス",
+   "key": "osiris",
+   "text": "が作業を開始"
   }
  ]
 }
