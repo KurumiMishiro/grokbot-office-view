@@ -641,6 +641,7 @@ function step(a, now, dt, t) {
   if (a.key === 'osiris' && !walking && a.b.state === 'working' && g.desk) a.text = 'パトラとやり取り中';
   if (a.key === 'mimamori' && !walking && g.desk && a.b.note) a.text = a.b.note;
   a.phone.visible = !!(ringing && ringing.a === a && now < ringing.until);
+  if (walking && !STILL && window.OfficeAudio && OfficeAudio.ok() && now - (a.lastStep || 0) > 380) { a.lastStep = now; OfficeAudio.sfx('step', Math.max(-1, Math.min(1, a.pos.x / 10))); }
 }
 
 // ---------- Muse / パトラ outside the window ----------
@@ -704,23 +705,98 @@ function renderFeed() {
     return '<div class="ev"><span class="t">' + esc(e.t) + '</span><span><span class="w">' + esc(e.who) + '</span> ' + esc(e.text) + '</span></div>';
   }).join('') : '<div class="ev">まだ動きはありません</div>';
 }
+// ---------- owner usage + team order ----------
+var MAIN = 'grokbot', LOCAL_ORDER_KEY = 'office.teamOrder.v1';
+var WD = ['日', '月', '火', '水', '木', '金', '土'];
+function usageText(u) {
+  if (!u || typeof u.percent !== 'number') return '使用量 —｜リセット —';
+  var chk = u.checked ? Date.parse(u.checked) : NaN;
+  if (!isNaN(chk) && Date.now() - chk > 24 * 3600e3) return '使用量 —｜リセット —';
+  var r = '—';
+  if (u.reset) {
+    var d = new Date(u.reset);
+    if (!isNaN(d.getTime())) {
+      var j = new Date(d.getTime() + 9 * 3600e3);
+      r = (j.getUTCMonth() + 1) + '/' + j.getUTCDate() + '(' + WD[j.getUTCDay()] + ') ' + j.getUTCHours() + ':' + ('0' + j.getUTCMinutes()).slice(-2);
+    }
+  }
+  var p = Math.round(u.percent * 10) / 10;
+  return '使用量 ' + p.toFixed(1) + '%｜リセット ' + r;
+}
+function parseOrderTxt(txt) {
+  var byName = {}; (STATUS.bots || []).forEach(function (b) { byName[b.name] = b.key; byName[b.key] = b.key; });
+  return String(txt).replace(/^\uFEFF/, '').split(/\r?\n/).map(function (l) { return l.replace(/#.*$/, '').trim(); })
+    .filter(function (l) { return l; }).map(function (l) { return byName[l]; }).filter(function (k) { return k; });
+}
+var pcOrder = null;
+function loadPcOrder() {
+  fetch('order.txt?t=' + Date.now(), {cache: 'no-store'}).then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) { var o = t ? parseOrderTxt(t) : null; var sig = JSON.stringify(o); if (sig !== JSON.stringify(pcOrder)) { pcOrder = o && o.length ? o : null; renderTeam(); } })
+    .catch(function () {});
+}
+function localOrder() { try { var v = JSON.parse(localStorage.getItem(LOCAL_ORDER_KEY) || 'null'); return Array.isArray(v) ? v : null; } catch (e) { return null; } }
+function saveLocalOrder(o) { try { if (o) localStorage.setItem(LOCAL_ORDER_KEY, JSON.stringify(o)); else localStorage.removeItem(LOCAL_ORDER_KEY); } catch (e) {} }
+function orderedBots() {
+  var bots = (STATUS.bots || []).slice(), pref = localOrder() || pcOrder || STATUS.order || [], rank = {};
+  pref.forEach(function (k, i) { if (!(k in rank)) rank[k] = i; });
+  bots.sort(function (a, b) {
+    if (a.key === MAIN) return -1; if (b.key === MAIN) return 1;
+    var ra = a.key in rank ? rank[a.key] : 1e6, rb = b.key in rank ? rank[b.key] : 1e6;
+    return ra - rb;
+  });
+  return bots;
+}
+var NO_INPUT_VIEW = Q.has('wallpaper'); // PC wallpaper: no reorder controls
+function moveBot(key, dir) {
+  var list = orderedBots().map(function (b) { return b.key; });
+  var i = list.indexOf(key), j = i + dir;
+  if (key === MAIN || i < 1 || j < 1 || j >= list.length) return;
+  var t = list[i]; list[i] = list[j]; list[j] = t;
+  saveLocalOrder(list); renderTeam();
+}
+function dragReorder(fromKey, toKey) {
+  if (fromKey === MAIN || toKey === MAIN || fromKey === toKey) return;
+  var list = orderedBots().map(function (b) { return b.key; });
+  var i = list.indexOf(fromKey); list.splice(i, 1);
+  list.splice(list.indexOf(toKey), 0, fromKey);
+  saveLocalOrder(list); renderTeam();
+}
 var teamRows = {};
 function renderTeam() {
-  var bots = STATUS.bots || [];
+  var bots = orderedBots();
   document.getElementById('teamTitle').textContent = 'Team ' + bots.length;
   var html = bots.map(function (b) {
     var c = avatarColor(b);
-    return '<div class="member" id="m_' + esc(b.key) + '"><img alt="" src="' + iconURL((b.avatar && b.avatar.shape) || 'blob', c) + '">' +
+    var movable = !NO_INPUT_VIEW && b.key !== MAIN;
+    return '<div class="member' + (b.key === MAIN ? ' fixed' : '') + '" id="m_' + esc(b.key) + '" data-key="' + esc(b.key) + '"' + (movable ? ' draggable="true"' : '') + '><img alt="" src="' + iconURL((b.avatar && b.avatar.shape) || 'blob', c) + '">' +
       '<div class="info"><div class="nm">' + esc(b.name) + '<span class="rl">' + esc(b.role || '') + '</span></div><div class="act"></div></div>' +
-      '<div class="st"><span class="dot"></span><span class="sl"></span></div></div>';
+      '<div class="st"><span class="dot"></span><span class="sl"></span></div>' +
+      (NO_INPUT_VIEW ? '' : '<div class="mv"><button data-mv="-1" title="上へ">▲</button><button data-mv="1" title="下へ">▼</button></div>') + '</div>';
   }).join('');
   document.getElementById('teamList').innerHTML = html;
   teamRows = {};
-  bots.forEach(function (b) {
+  var list = document.getElementById('teamList');
+  bots.forEach(function (b, idx) {
     var el = document.getElementById('m_' + b.key);
-    if (el) teamRows[b.key] = {act: el.querySelector('.act'), dot: el.querySelector('.dot'), sl: el.querySelector('.sl')};
+    if (!el) return;
+    teamRows[b.key] = {act: el.querySelector('.act'), dot: el.querySelector('.dot'), sl: el.querySelector('.sl')};
+    el.querySelectorAll('.mv button').forEach(function (btn) {
+      var dir = +btn.getAttribute('data-mv');
+      btn.disabled = b.key === MAIN || (dir < 0 && idx <= 1) || (dir > 0 && idx === bots.length - 1);
+      btn.addEventListener('click', function (e) { e.stopPropagation(); moveBot(b.key, dir); });
+    });
+    if (!NO_INPUT_VIEW && b.key !== MAIN) {
+      el.addEventListener('dragstart', function (e) { dragKey = b.key; el.classList.add('dragging'); try { e.dataTransfer.setData('text/plain', b.key); e.dataTransfer.effectAllowed = 'move'; } catch (x) {} });
+      el.addEventListener('dragend', function () { dragKey = null; list.querySelectorAll('.dragging,.dropt').forEach(function (x) { x.classList.remove('dragging', 'dropt'); }); });
+      el.addEventListener('dragover', function (e) { if (dragKey) { e.preventDefault(); el.classList.add('dropt'); } });
+      el.addEventListener('dragleave', function () { el.classList.remove('dropt'); });
+      el.addEventListener('drop', function (e) { e.preventDefault(); if (dragKey) dragReorder(dragKey, b.key); });
+    }
   });
+  var rb = document.getElementById('ordReset'); rb.hidden = NO_INPUT_VIEW || !localOrder();
 }
+var dragKey = null;
+document.getElementById('ordReset').addEventListener('click', function () { saveLocalOrder(null); renderTeam(); });
 function updatePanel() {
   var c = {working: 0, idle: 0, sleeping: 0};
   Object.keys(agents).forEach(function (k) {
@@ -753,11 +829,13 @@ function applyStatus(st, ok) {
     if (!a) { a = makeAgent(b); a.pos.set(-8.6, 0, 6.6); }
     if (a.b.state !== b.state) { a.until = 0; if (a.goal && a.goal.owner === a) a.goal.owner = null; a.goal = null; }
     a.b = b; a.dotState = '';
-    if (b.key === 'osiris') STOPPED = /停止中/.test(b.note || '');
+    if (b.key === 'mimamori') STOPPED = /停止中/.test(b.note || '');
+    if (b.key === 'osiris' && b.note) STOPPED = STOPPED || /停止中/.test(b.note);
   });
   Object.keys(agents).forEach(function (k) { if (!keep[k]) { var a = agents[k]; if (a.goal && a.goal.owner === a) a.goal.owner = null; scene.remove(a.g); delete agents[k]; } });
   ASSETS = st.assets || null; drawKpi();
   renderTeam(); renderFeed(); updatePanel();
+  document.getElementById('usage').textContent = usageText(st.usage);
   document.getElementById('upd').textContent = st.generated_at ? '更新 ' + hhmm(new Date(st.generated_at)) : 'オフライン表示';
   document.getElementById('feedNote').textContent = (st.interval_min || 30) + '分ごと同期';
 }
@@ -829,7 +907,7 @@ function animate(now) {
   if (!STILL) {
     var lvl = (STATUS.muse && STATUS.muse.level) || 0;
     if (now >= nextLetter) { sendLetter(); nextLetter = now + (lvl >= 2 ? 25000 : lvl === 1 ? 60000 : 150000) * (0.7 + Math.random() * 0.6); }
-    if (now >= nextRing) { startRing(); nextRing = now + 70000 + Math.random() * 110000; }
+    if (now >= nextRing) { startRing(); nextRing = now + 30000 + Math.random() * 45000; }
     if (window.OfficeAudio && OfficeAudio.ok() && now >= nextType) {
       var ws = Object.keys(agents).filter(function (k) { return agents[k].b.state === 'working' && agents[k].goal && agents[k].goal.desk && !agents[k].path.length; });
       var who = ws.length ? agents[ws[Math.floor(Math.random() * ws.length)]] : null;
@@ -838,10 +916,20 @@ function animate(now) {
     }
   } else if (!letters.length && agents.osiris && frameNo === 2) { sendLetter(); letters[0] && (letters[0].t = 0.55); }
   if (frameNo % 3 === 0 || STILL) renderer.shadowMap.needsUpdate = true;
+  if (!STILL && window.OfficeAudio && OfficeAudio.tick) OfficeAudio.tick();
   renderer.render(scene, camera);
 }
 document.addEventListener('visibilitychange', function () { if (!document.hidden) lastFrame = 0; });
-if (window.OfficeAudio) OfficeAudio.init();
+if (window.OfficeAudio) {
+  OfficeAudio.scene(function () {
+    var walking = Object.keys(agents).filter(function (k) { return agents[k].path && agents[k].path.length; });
+    var printer = Object.keys(agents).some(function (k) { return agents[k].b.state === 'working'; });
+    var kitchen = Object.keys(agents).some(function (k) { var a = agents[k]; return a.goal && !a.path.length && KITCHEN.indexOf(a.goal) >= 0; });
+    return {walking: walking.length > 0, walkPan: walking.length ? Math.max(-1, Math.min(1, agents[walking[0]].pos.x / 10)) : 0, printer: printer, kitchen: kitchen};
+  });
+  OfficeAudio.init();
+}
+loadPcOrder(); setInterval(loadPcOrder, 3 * 60 * 1000);
 requestAnimationFrame(animate);
 window.__office = {agents: agents, applyStatus: applyStatus};
 })();
