@@ -1,0 +1,95 @@
+{
+ "version": 1,
+ "generated_at": "2026-12-08T08:56:57+09:00",
+ "interval_min": 30,
+ "bots": [
+  {
+   "key": "grokbot",
+   "name": "GrokBot",
+   "role": "なんでも開発",
+   "color": "#4a5bd8",
+   "state": "working",
+   "last_active": "2026-12-08T08:56:48+09:00",
+   "note": ""
+  },
+  {
+   "key": "keiri",
+   "name": "使用量節約経理",
+   "role": "経理",
+   "color": "#3fbf7f",
+   "state": "idle",
+   "last_active": "2026-12-01T11:11:52+09:00",
+   "note": ""
+  },
+  {
+   "key": "shohin",
+   "name": "商品探索リサーチ",
+   "role": "リサーチ",
+   "color": "#27c3d6",
+   "state": "idle",
+   "last_active": "2026-11-12T16:51:50+09:00",
+   "note": ""
+  },
+  {
+   "key": "taisoseikei",
+   "name": "体組成計記録ヘルスケア",
+   "role": "ヘルスケア",
+   "color": "#e05bb5",
+   "state": "idle",
+   "last_active": "2026-11-26T03:14:09+09:00",
+   "note": ""
+  },
+  {
+   "key": "voice",
+   "name": "音声操作PC福祉",
+   "role": "福祉",
+   "color": "#c86ad8",
+   "state": "idle",
+   "last_active": "2026-11-26T03:14:19+09:00",
+   "note": ""
+  },
+  {
+   "key": "mail",
+   "name": "GrokBotメール仕分け事務",
+   "role": "事務",
+   "color": "#8a93a6",
+   "state": "idle",
+   "last_active": "2026-12-08T02:25:02+09:00",
+   "note": ""
+  },
+  {
+   "key": "osiris",
+   "name": "オシリス",
+   "role": "金融・自動売買",
+   "color": "#e0473f",
+   "state": "working",
+   "last_active": "2026-12-08T08:51:48+09:00",
+   "note": "取引停止中"
+  },
+  {
+   "key": "mimamori",
+   "name": "オシリス見守り",
+   "role": "見守り",
+   "color": "#f08a24",
+   "state": "idle",
+   "last_active": "2026-12-07T15:42:08+09:00",
+   "note": ""
+  },
+  {
+   "key": "nojiru",
+   "name": "脳汁ドパドパ開発",
+   "role": "ガチャ開発",
+   "color": "#8b5cf6",
+   "state": "idle",
+   "last_active": "2026-11-26T03:14:10+09:00",
+   "note": ""
+  }
+ ],
+ "muse": {
+  "name": "パトラ",
+  "last_sent": "2026-12-06T11:39:00+09:00",
+  "kind": "判断",
+  "level": 1,
+  "count_24h": 0
+ }
+}
