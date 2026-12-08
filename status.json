@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-08T21:16:09+09:00",
+ "generated_at": "2026-12-08T21:47:40+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-08T21:16:06+09:00",
+   "last_active": "2026-12-08T21:46:33+09:00",
    "note": ""
   },
   {
@@ -83,7 +83,7 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "working",
+   "state": "idle",
    "last_active": "2026-12-08T20:46:20+09:00",
    "note": ""
   },
@@ -142,12 +142,6 @@
   "nojiru"
  ],
  "activity": [
-  {
-   "t": "12:38",
-   "who": "オシリス",
-   "key": "osiris",
-   "text": "がひと休み"
-  },
   {
    "t": "13:53",
    "who": "GrokBot",
@@ -213,6 +207,12 @@
    "who": "オシリス",
    "key": "osiris",
    "text": "が作業を開始"
+  },
+  {
+   "t": "21:47",
+   "who": "オシリス",
+   "key": "osiris",
+   "text": "がひと休み"
   }
  ]
 }
