@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-08T11:26:55+09:00",
+ "generated_at": "2026-12-08T11:49:36+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-08T11:24:39+09:00",
+   "last_active": "2026-12-08T11:49:27+09:00",
    "note": ""
   },
   {
@@ -85,7 +85,7 @@
    },
    "state": "idle",
    "last_active": "2026-12-08T08:51:48+09:00",
-   "note": "取引停止中"
+   "note": ""
   },
   {
    "key": "mimamori",
@@ -99,7 +99,7 @@
    },
    "state": "idle",
    "last_active": "2026-12-07T15:42:08+09:00",
-   "note": ""
+   "note": "取引停止中"
   },
   {
    "key": "nojiru",
@@ -126,6 +126,21 @@
  "assets": {
   "pct": 13.9
  },
+ "usage": {
+  "percent": 12.2,
+  "reset": "2026-12-15T07:21:00+09:00",
+  "checked": "2026-12-08T11:13:00+09:00"
+ },
+ "order": [
+  "grokbot",
+  "keiri",
+  "shohin",
+  "voice",
+  "mail",
+  "osiris",
+  "mimamori",
+  "nojiru"
+ ],
  "activity": [
   {
    "t": "10:40",
