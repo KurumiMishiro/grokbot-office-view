@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-09T00:51:33+09:00",
+ "generated_at": "2026-12-09T03:09:58+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -13,8 +13,8 @@
     "shape": "blob",
     "color": "black"
    },
-   "state": "working",
-   "last_active": "2026-12-09T00:21:23+09:00",
+   "state": "idle",
+   "last_active": "2026-12-09T02:29:41+09:00",
    "note": ""
   },
   {
@@ -83,8 +83,8 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "idle",
-   "last_active": "2026-12-08T23:52:00+09:00",
+   "state": "working",
+   "last_active": "2026-12-09T02:47:50+09:00",
    "note": ""
   },
   {
@@ -142,18 +142,6 @@
   "nojiru"
  ],
  "activity": [
-  {
-   "t": "15:55",
-   "who": "GrokBot",
-   "key": "grokbot",
-   "text": "がひと休み"
-  },
-  {
-   "t": "15:55",
-   "who": "オシリス",
-   "key": "osiris",
-   "text": "がひと休み"
-  },
   {
    "t": "18:18",
    "who": "GrokBot",
@@ -213,6 +201,18 @@
    "who": "オシリス",
    "key": "osiris",
    "text": "がひと休み"
+  },
+  {
+   "t": "03:09",
+   "who": "GrokBot",
+   "key": "grokbot",
+   "text": "がひと休み"
+  },
+  {
+   "t": "03:09",
+   "who": "オシリス",
+   "key": "osiris",
+   "text": "が作業を開始"
   }
  ]
 }
