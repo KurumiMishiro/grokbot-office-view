@@ -30,24 +30,51 @@ sndBtn.addEventListener('click', resumeAudio);
 window.addEventListener('pointerdown', resumeAudio, {passive: true});
 window.addEventListener('keydown', resumeAudio);
 
+// ---- typing: mechanical keyboard, Cherry MX Blue-like clicky "カタカタ" ----
+// one keystroke = sharp high click (2-4 kHz transient) + light low thock (bottom-out)
 function keyClick(when, pan, vol, out) { out = out || master;
+  var pv = 0.92 + Math.random() * 0.16; // per-key pitch variation
+  var p = AC.createStereoPanner ? AC.createStereoPanner() : null;
+  if (p) { p.pan.value = Math.max(-1, Math.min(1, pan || 0)); p.connect(out); }
+  var dest = p || out;
+  // 1) crisp click: short noise burst, narrow bandpass ~2.6-3.8 kHz
   var src = AC.createBufferSource(); src.buffer = noiseBuf;
-  var bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2200 + Math.random() * 2600; bp.Q.value = 1.2;
-  var g = AC.createGain(); var p = AC.createStereoPanner ? AC.createStereoPanner() : null;
-  g.gain.setValueAtTime(0, when); g.gain.linearRampToValueAtTime(vol, when + 0.002); g.gain.exponentialRampToValueAtTime(0.0008, when + 0.045);
-  src.connect(bp); bp.connect(g);
-  if (p) { p.pan.value = pan; g.connect(p); p.connect(out); } else g.connect(out);
-  src.start(when, Math.random() * 1.5, 0.06);
-  // low thock
-  var o = AC.createOscillator(), og = AC.createGain(); o.frequency.value = 180 + Math.random() * 90; o.type = 'triangle';
-  og.gain.setValueAtTime(vol * 0.35, when); og.gain.exponentialRampToValueAtTime(0.0005, when + 0.03);
-  o.connect(og); og.connect(p || out); o.start(when); o.stop(when + 0.04);
+  var bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = (2600 + Math.random() * 1200) * pv; bp.Q.value = 2.2;
+  var g = AC.createGain();
+  g.gain.setValueAtTime(0.0001, when); g.gain.linearRampToValueAtTime(vol, when + 0.0008); g.gain.exponentialRampToValueAtTime(0.0004, when + 0.022);
+  src.connect(bp); bp.connect(g); g.connect(dest);
+  src.start(when, Math.random() * 1.5, 0.03);
+  // 2) the "tick" of the click jacket: tiny high sine ping
+  var c = AC.createOscillator(), cg = AC.createGain(); c.type = 'sine';
+  var cf = (3400 + Math.random() * 700) * pv; c.frequency.setValueAtTime(cf, when); c.frequency.exponentialRampToValueAtTime(cf * 0.75, when + 0.012);
+  cg.gain.setValueAtTime(vol * 0.5, when); cg.gain.exponentialRampToValueAtTime(0.0004, when + 0.014);
+  c.connect(cg); cg.connect(dest); c.start(when); c.stop(when + 0.02);
+  // 3) light low thock, a few ms later (key bottoms out)
+  var o = AC.createOscillator(), og = AC.createGain(); o.type = 'triangle';
+  var tb = when + 0.004;
+  o.frequency.setValueAtTime((170 + Math.random() * 40) * pv, tb); o.frequency.exponentialRampToValueAtTime(110, tb + 0.03);
+  og.gain.setValueAtTime(0.0001, tb); og.gain.linearRampToValueAtTime(vol * 0.28, tb + 0.002); og.gain.exponentialRampToValueAtTime(0.0004, tb + 0.04);
+  o.connect(og); og.connect(dest); o.start(tb); o.stop(tb + 0.045);
 }
-// a burst of typing (one "sentence")
+// typing bus: separate, moderate level so typing stays under the BGM/other SFX
+var typeBus = null;
+function getTypeBus() { if (!typeBus) { typeBus = AC.createGain(); typeBus.gain.value = 0.6; typeBus.connect(master); } return typeBus; }
+// global voice limit 1: only one typing burst at a time, plus a silence gap between bursts
+var typeBusyUntil = 0, TYPE_GAP = 5.0; // seconds of silence after a burst before the next may start
+// a short burst of "カタカタ" (one short phrase), then silence
 function typeBurst(pan, vol, out) {
-  var t = AC.currentTime + 0.02, n = 6 + Math.floor(Math.random() * 18);
-  for (var i = 0; i < n; i++) { t += 0.06 + Math.random() * 0.12 + (Math.random() < 0.1 ? 0.25 : 0); keyClick(t, pan, vol * (0.7 + Math.random() * 0.5), out); }
-  if (Math.random() < 0.3) keyClick(t + 0.18, pan, vol * 1.3, out); // enter
+  if (!AC) return false;
+  var now = AC.currentTime;
+  if (now < typeBusyUntil) return false;
+  out = getTypeBus();
+  var t = now + 0.02, n = 3 + Math.floor(Math.random() * 4); // 3-6 keystrokes
+  for (var i = 0; i < n; i++) {
+    // human rhythm: ~90-170 ms between keys, sometimes a small hesitation
+    t += 0.09 + Math.random() * 0.08 + (Math.random() < 0.18 ? 0.10 + Math.random() * 0.10 : 0);
+    keyClick(t, pan, vol * (0.8 + Math.random() * 0.35), out);
+  }
+  typeBusyUntil = t + 0.06 + TYPE_GAP + Math.random() * 4.0; // gap 5-9 s
+  return true;
 }
 function phoneRing(pan, out) {
   out = out || master;
@@ -192,7 +219,7 @@ var SFX = {
   steps: function (p) { var t = AC.currentTime + 0.02, n = 3 + Math.floor(Math.random() * 3);
     for (var i = 0; i < n; i++) { noiseBurst(t + i * 0.34, 0.06, 'lowpass', 700, 0.09, p); tone(t + i * 0.34, 160, 80, 0.06, 0.04, 'sine', p); } },
   step: function (p) { var t = AC.currentTime + 0.01; noiseBurst(t, 0.05, 'lowpass', 650, 0.05, p); tone(t, 150, 80, 0.05, 0.025, 'sine', p); },
-  keys: function (p) { typeBurst(p, 0.16, sfxBus); },
+  keys: function (p) { typeBurst(p, 0.18); },
   ring: function (p) { phoneRing(p, sfxBus); },
   chime: function (p) { chime(p, sfxBus); }
 };
