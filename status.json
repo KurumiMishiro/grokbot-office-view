@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-09T12:46:53+09:00",
+ "generated_at": "2026-12-09T13:56:57+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -13,8 +13,8 @@
     "shape": "blob",
     "color": "black"
    },
-   "state": "working",
-   "last_active": "2026-12-09T12:21:33+09:00",
+   "state": "idle",
+   "last_active": "2026-12-09T12:46:54+09:00",
    "note": ""
   },
   {
@@ -144,12 +144,6 @@
  "activity": [
   {
    "t": "03:09",
-   "who": "GrokBot",
-   "key": "grokbot",
-   "text": "がひと休み"
-  },
-  {
-   "t": "03:09",
    "who": "オシリス",
    "key": "osiris",
    "text": "が作業を開始"
@@ -212,6 +206,12 @@
    "t": "12:46",
    "who": "オシリス",
    "key": "osiris",
+   "text": "がひと休み"
+  },
+  {
+   "t": "13:56",
+   "who": "GrokBot",
+   "key": "grokbot",
    "text": "がひと休み"
   }
  ]
