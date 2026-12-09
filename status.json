@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-09T09:45:26+09:00",
+ "generated_at": "2026-12-09T12:00:16+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-09T09:13:34+09:00",
+   "last_active": "2026-12-09T11:26:42+09:00",
    "note": ""
   },
   {
@@ -83,8 +83,8 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "idle",
-   "last_active": "2026-12-09T08:53:12+09:00",
+   "state": "working",
+   "last_active": "2026-12-09T11:50:40+09:00",
    "note": ""
   },
   {
@@ -142,12 +142,6 @@
   "nojiru"
  ],
  "activity": [
-  {
-   "t": "23:39",
-   "who": "パトラ",
-   "key": "muse",
-   "text": "から連絡 → オシリス → 見守り"
-  },
   {
    "t": "00:51",
    "who": "オシリス",
@@ -213,6 +207,12 @@
    "who": "オシリス",
    "key": "osiris",
    "text": "がひと休み"
+  },
+  {
+   "t": "12:00",
+   "who": "オシリス",
+   "key": "osiris",
+   "text": "が作業を開始"
   }
  ]
 }
