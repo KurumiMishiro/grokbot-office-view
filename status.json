@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-10T03:43:10+09:00",
+ "generated_at": "2026-12-10T05:08:08+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -13,8 +13,8 @@
     "shape": "blob",
     "color": "black"
    },
-   "state": "working",
-   "last_active": "2026-12-10T03:15:46+09:00",
+   "state": "idle",
+   "last_active": "2026-12-10T04:19:06+09:00",
    "note": ""
   },
   {
@@ -143,12 +143,6 @@
  ],
  "activity": [
   {
-   "t": "21:19",
-   "who": "GrokBot",
-   "key": "grokbot",
-   "text": "が作業を開始"
-  },
-  {
    "t": "22:03",
    "who": "GrokBot",
    "key": "grokbot",
@@ -212,6 +206,12 @@
    "t": "03:43",
    "who": "オシリス見守り",
    "key": "mimamori",
+   "text": "がひと休み"
+  },
+  {
+   "t": "05:08",
+   "who": "GrokBot",
+   "key": "grokbot",
    "text": "がひと休み"
   }
  ]
