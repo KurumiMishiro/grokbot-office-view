@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-10T00:23:46+09:00",
+ "generated_at": "2026-12-10T03:06:38+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-10T00:23:45+09:00",
+   "last_active": "2026-12-10T02:36:24+09:00",
    "note": ""
   },
   {
@@ -83,8 +83,8 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "idle",
-   "last_active": "2026-12-09T23:42:00+09:00",
+   "state": "working",
+   "last_active": "2026-12-10T02:36:26+09:00",
    "note": ""
   },
   {
@@ -97,8 +97,8 @@
     "shape": "flower",
     "color": "orange"
    },
-   "state": "idle",
-   "last_active": "2026-12-09T16:23:37+09:00",
+   "state": "working",
+   "last_active": "2026-12-10T02:41:33+09:00",
    "note": "自動売買中"
   },
   {
@@ -142,18 +142,6 @@
   "nojiru"
  ],
  "activity": [
-  {
-   "t": "18:23",
-   "who": "GrokBot",
-   "key": "grokbot",
-   "text": "が作業を開始"
-  },
-  {
-   "t": "19:08",
-   "who": "オシリス",
-   "key": "osiris",
-   "text": "がひと休み"
-  },
   {
    "t": "20:16",
    "who": "GrokBot",
@@ -213,6 +201,18 @@
    "who": "オシリス",
    "key": "osiris",
    "text": "がひと休み"
+  },
+  {
+   "t": "03:06",
+   "who": "オシリス",
+   "key": "osiris",
+   "text": "が作業を開始"
+  },
+  {
+   "t": "03:06",
+   "who": "オシリス見守り",
+   "key": "mimamori",
+   "text": "が作業を開始"
   }
  ]
 }
