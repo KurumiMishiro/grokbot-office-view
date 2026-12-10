@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-10T20:28:13+09:00",
+ "generated_at": "2026-12-10T20:34:30+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-10T20:27:59+09:00",
+   "last_active": "2026-12-10T20:33:48+09:00",
    "note": ""
   },
   {
@@ -99,7 +99,7 @@
    },
    "state": "idle",
    "last_active": "2026-12-10T16:01:06+09:00",
-   "note": "運用中"
+   "note": "自動売買中"
   },
   {
    "key": "nojiru",
@@ -142,12 +142,6 @@
   "nojiru"
  ],
  "activity": [
-  {
-   "t": "14:47",
-   "who": "オシリス",
-   "key": "osiris",
-   "text": "がひと休み"
-  },
   {
    "t": "15:18",
    "who": "オシリス",
@@ -213,6 +207,12 @@
    "who": "オシリス班",
    "key": "mimamori",
    "text": "：運用中"
+  },
+  {
+   "t": "20:34",
+   "who": "オシリス班",
+   "key": "mimamori",
+   "text": "：自動売買中"
   }
  ]
 }
