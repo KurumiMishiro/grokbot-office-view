@@ -645,7 +645,7 @@ function step(a, now, dt, t) {
   if (ds !== a.dotState) { a.dotState = ds; drawLabel(a.lt, a.b.name, STATE_COL[ds]); }
   a.text = a.handoff ? '見守りへ連絡を届け中' : walking ? '移動中' : sleeping ? (g === SOFA_BED ? 'ソファでぐっすり' : 'デスクでうとうと') : (g.text || '');
   if (a.key === 'osiris' && !walking && a.b.state === 'working' && g.desk) a.text = 'パトラとやり取り中';
-  if (a.key === 'mimamori' && !walking && g.desk && a.b.note) a.text = a.b.note;
+  if (a.key === 'mimamori' && !walking && g.desk && a.b.note) a.text = cleanWording(a.b.note);
   a.phone.visible = !!(ringing && ringing.a === a && now < ringing.until);
   if (walking && !STILL && window.OfficeAudio && OfficeAudio.ok() && now - (a.lastStep || 0) > 380) { a.lastStep = now; OfficeAudio.sfx('step', Math.max(-1, Math.min(1, a.pos.x / 10))); }
 }
@@ -701,12 +701,36 @@ function startRing() {
 
 // ---------- side panel / HUD ----------
 var localEv = [];
+var FEED_MAX = 10, FEED_MAX_AGE_MS = 3 * 3600e3;   // rolling feed: newest FEED_MAX entries within the last 3 h
+var LEGACY_WORDS = {'自動売買中': '運用中'};
+function cleanWording(s) { s = String(s == null ? '' : s); Object.keys(LEGACY_WORDS).forEach(function (k) { s = s.split(k).join(LEGACY_WORDS[k]); }); return s; }
 function hhmm(d) { d = new Date(d.getTime() + 9 * 3600e3); return ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2); }
-function pushLocal(who, text) { localEv.push({t: hhmm(new Date()), who: who, text: text, local: true}); if (localEv.length > 6) localEv.shift(); renderFeed(); }
+function pushLocal(who, text) {
+  var now = Date.now();
+  // the letter animation repeats every minute or so; keep only the latest of each animation line
+  localEv = localEv.filter(function (e) { return !(e.who === who && e.text === text); });
+  localEv.push({t: hhmm(new Date(now)), ts: now, who: who, text: text, local: true});
+  if (localEv.length > 4) localEv.shift();
+  renderFeed();
+}
+// server lines only carry HH:MM (legacy) -> assume today JST, or yesterday if that would be in the future
+function serverTs(e) {
+  if (e.ts) { var p = Date.parse(e.ts); if (!isNaN(p)) return p; }
+  var m = /^(\d{1,2}):(\d{2})$/.exec(String(e.t || '')); if (!m) return null;
+  var now = Date.now(), j = new Date(now + 9 * 3600e3);
+  var d = Date.UTC(j.getUTCFullYear(), j.getUTCMonth(), j.getUTCDate(), +m[1], +m[2]) - 9 * 3600e3;
+  if (d > now + 5 * 60e3) d -= 86400e3;
+  return d;
+}
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
 function renderFeed() {
-  var list = (STATUS.activity || []).map(function (e) { return {t: e.t, who: e.who, text: e.text}; }).concat(localEv);
-  list = list.slice(-10).reverse();
+  var now = Date.now();
+  var list = (STATUS.activity || []).map(function (e) { return {t: e.t, ts: serverTs(e), who: e.who, text: cleanWording(e.text)}; }).concat(localEv);
+  list = list.filter(function (e) { return e.ts == null || now - e.ts <= FEED_MAX_AGE_MS; });
+  list.sort(function (a, b) { return (a.ts || 0) - (b.ts || 0); });   // oldest -> newest, regardless of source
+  var dd = [];
+  list.forEach(function (e) { var p = dd[dd.length - 1]; if (!(p && p.who === e.who && p.text === e.text)) dd.push(e); });
+  list = dd.slice(-FEED_MAX).reverse();
   document.getElementById('feedList').innerHTML = list.length ? list.map(function (e) {
     return '<div class="ev"><span class="t">' + esc(e.t) + '</span><span><span class="w">' + esc(e.who) + '</span> ' + esc(e.text) + '</span></div>';
   }).join('') : '<div class="ev">まだ動きはありません</div>';
