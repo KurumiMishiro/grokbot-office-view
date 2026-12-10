@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-10T14:47:20+09:00",
+ "generated_at": "2026-12-10T15:18:34+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-10T14:07:42+09:00",
+   "last_active": "2026-12-10T15:18:32+09:00",
    "note": ""
   },
   {
@@ -83,8 +83,8 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "idle",
-   "last_active": "2026-12-10T13:40:00+09:00",
+   "state": "working",
+   "last_active": "2026-12-10T14:52:43+09:00",
    "note": ""
   },
   {
@@ -97,8 +97,8 @@
     "shape": "flower",
     "color": "orange"
    },
-   "state": "idle",
-   "last_active": "2026-12-10T02:41:33+09:00",
+   "state": "working",
+   "last_active": "2026-12-10T15:05:08+09:00",
    "note": "自動売買中"
   },
   {
@@ -124,12 +124,12 @@
   "count_24h": 1
  },
  "assets": {
-  "pct": 14.5
+  "pct": 14.4
  },
  "usage": {
-  "percent": 35.1,
+  "percent": 36.4,
   "reset": "2026-12-15T07:21:00+09:00",
-  "checked": "2026-12-10T12:17:28+09:00"
+  "checked": "2026-12-10T15:18:32+09:00"
  },
  "order": [
   "grokbot",
@@ -142,18 +142,6 @@
   "nojiru"
  ],
  "activity": [
-  {
-   "t": "03:43",
-   "who": "オシリス見守り",
-   "key": "mimamori",
-   "text": "がひと休み"
-  },
-  {
-   "t": "05:08",
-   "who": "GrokBot",
-   "key": "grokbot",
-   "text": "がひと休み"
-  },
   {
    "t": "05:55",
    "who": "オシリス",
@@ -213,6 +201,18 @@
    "who": "オシリス",
    "key": "osiris",
    "text": "がひと休み"
+  },
+  {
+   "t": "15:18",
+   "who": "オシリス",
+   "key": "osiris",
+   "text": "が作業を開始"
+  },
+  {
+   "t": "15:18",
+   "who": "オシリス見守り",
+   "key": "mimamori",
+   "text": "が作業を開始"
   }
  ]
 }
