@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-10T09:17:02+09:00",
+ "generated_at": "2026-12-10T11:11:04+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-10T09:16:59+09:00",
+   "last_active": "2026-12-10T10:37:30+09:00",
    "note": ""
   },
   {
@@ -124,7 +124,7 @@
   "count_24h": 0
  },
  "assets": {
-  "pct": 14.6
+  "pct": 14.5
  },
  "usage": {
   "percent": 35.0,
