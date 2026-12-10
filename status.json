@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-10T15:59:34+09:00",
+ "generated_at": "2026-12-10T18:17:10+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-10T15:22:14+09:00",
+   "last_active": "2026-12-10T18:17:07+09:00",
    "note": ""
   },
   {
@@ -28,7 +28,7 @@
     "color": "green"
    },
    "state": "idle",
-   "last_active": "2026-12-08T21:58:05+09:00",
+   "last_active": "2026-12-10T16:00:46+09:00",
    "note": ""
   },
   {
@@ -56,7 +56,7 @@
     "color": "magenta"
    },
    "state": "idle",
-   "last_active": "2026-12-08T21:59:04+09:00",
+   "last_active": "2026-12-10T16:01:16+09:00",
    "note": ""
   },
   {
@@ -83,8 +83,8 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "working",
-   "last_active": "2026-12-10T15:55:54+09:00",
+   "state": "idle",
+   "last_active": "2026-12-10T16:53:01+09:00",
    "note": ""
   },
   {
@@ -98,7 +98,7 @@
     "color": "orange"
    },
    "state": "idle",
-   "last_active": "2026-12-10T15:05:08+09:00",
+   "last_active": "2026-12-10T16:01:06+09:00",
    "note": "自動売買中"
   },
   {
@@ -112,7 +112,7 @@
     "color": "violet"
    },
    "state": "idle",
-   "last_active": "2026-12-08T21:58:52+09:00",
+   "last_active": "2026-12-10T16:01:06+09:00",
    "note": ""
   }
  ],
@@ -127,9 +127,9 @@
   "pct": 14.4
  },
  "usage": {
-  "percent": 36.4,
+  "percent": 37.6,
   "reset": "2026-12-15T07:21:00+09:00",
-  "checked": "2026-12-10T15:18:32+09:00"
+  "checked": "2026-12-10T18:17:03+09:00"
  },
  "order": [
   "grokbot",
@@ -142,12 +142,6 @@
   "nojiru"
  ],
  "activity": [
-  {
-   "t": "06:14",
-   "who": "オシリス",
-   "key": "osiris",
-   "text": "がひと休み"
-  },
   {
    "t": "07:40",
    "who": "GrokBot",
@@ -213,6 +207,12 @@
    "who": "パトラ",
    "key": "muse",
    "text": "から連絡 → オシリス → 見守り"
+  },
+  {
+   "t": "18:17",
+   "who": "オシリス",
+   "key": "osiris",
+   "text": "がひと休み"
   }
  ]
 }
