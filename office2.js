@@ -15,8 +15,8 @@ var FALLBACK = {generated_at: null, interval_min: 30, muse: {name: 'パトラ', 
   {key: 'shohin', name: '商品探索リサーチ', role: 'リサーチ', state: 'sleeping', avatar: {shape: 'house', color: 'cyan'}},
   {key: 'voice', name: '音声操作PC福祉', role: '福祉・PC操作', state: 'idle', avatar: {shape: 'teardrop', color: 'magenta'}},
   {key: 'mail', name: 'GrokBotメール仕分け事務', role: '事務・メール', state: 'idle', avatar: {shape: 'square', color: 'gray'}},
-  {key: 'osiris', name: 'オシリス', role: 'パトラ窓口', state: 'working', avatar: {shape: 'sparkle', color: 'red'}},
-  {key: 'mimamori', name: 'オシリス見守り', role: '自動売買オペレーター', state: 'idle', avatar: {shape: 'flower', color: 'orange'}},
+  {key: 'osiris', name: 'オシリス', role: '金融マネージャー', state: 'working', avatar: {shape: 'sparkle', color: 'red'}},
+  {key: 'mimamori', name: 'オシリス見守り', role: '金融オペレーター', state: 'idle', avatar: {shape: 'flower', color: 'orange'}},
   {key: 'nojiru', name: '脳汁ドパドパ開発', role: '開発', state: 'idle', avatar: {shape: 'wedge', color: 'violet'}}]};
 
 var PALETTE = {black: '#2a2f3d', green: '#22c55e', cyan: '#06b6d4', magenta: '#d946ef', gray: '#94a3b8', red: '#ef4444',
@@ -337,7 +337,7 @@ function drawKpi() {
     rr(g, 40, 320, Math.max(26, (w - 80) * Math.min(1, a.pct / 100)), 26, 13); g.fillStyle = '#4ade80'; g.fill();
   }
   g.fillStyle = '#6b7aa0'; g.font = '500 26px ' + FONT;
-  g.fillText(a && a.at ? '更新 ' + String(a.at).replace(/^\d{4}-/, '').replace(' JST', '') : 'オシリス班 自動売買', 40, 395);
+  g.fillText(a && a.at ? '更新 ' + String(a.at).replace(/^\d{4}-/, '').replace(' JST', '') : 'オシリス班 金融', 40, 395);
   kpiTex.needsUpdate = true;
 }
 drawKpi();
@@ -361,7 +361,7 @@ clockMesh.position.set(-RX + 0.05, 2.6, -0.2); clockMesh.rotation.y = Math.PI / 
 var wbTex = tex(512, 310, function (g, w, h) {
   g.fillStyle = '#f8fafc'; g.fillRect(0, 0, w, h);
   g.fillStyle = '#1f2937'; g.font = '700 34px ' + FONT; g.fillText('今週の予定', 24, 50);
-  var items = [['#ef4444', '自動売買 監視・改善'], ['#3b82f6', 'オフィス壁紙 v2'], ['#22c55e', '使用量の節約チェック'], ['#a855f7', 'ガチャ演出の追加']];
+  var items = [['#ef4444', '金融 監視・改善'], ['#3b82f6', 'オフィス壁紙 v2'], ['#22c55e', '使用量の節約チェック'], ['#a855f7', 'ガチャ演出の追加']];
   g.font = '500 26px ' + FONT;
   items.forEach(function (it, i) { g.fillStyle = it[0]; g.fillRect(28, 82 + i * 52, 16, 16); g.fillStyle = '#334155'; g.fillText(it[1], 56, 98 + i * 52); });
   g.strokeStyle = '#ef4444'; g.lineWidth = 4; g.beginPath(); g.arc(440, 110, 34, 0, 7); g.stroke();
@@ -412,7 +412,7 @@ function iconURL(shape, color) { var c = document.createElement('canvas'); c.wid
 var LAYOUT = {
   grokbot: {x: -3.6, z: -5.6, w: 3.6, d: 2.6, label: 'DEVELOPMENT AND TOOLS'},
   nojiru: {x: 0.6, z: -5.6, w: 3.6, d: 2.6, label: 'GACHA DEVELOPMENT'},
-  osiris: {x: 5.6, z: -5.6, w: 5.6, d: 2.6, label: 'OSIRIS TRADING TEAM', team: ['osiris', 'mimamori']},
+  osiris: {x: 5.6, z: -5.6, w: 5.6, d: 2.6, label: 'OSIRIS FINANCE TEAM', team: ['osiris', 'mimamori']},
   keiri: {x: -5.6, z: -1.0, w: 3.4, d: 2.4, label: 'ACCOUNTING AND USAGE'},
   mail: {x: -1.6, z: -1.0, w: 3.4, d: 2.4, label: 'MAIL AND ADMIN'},
   voice: {x: 2.4, z: -1.0, w: 3.4, d: 2.4, label: 'WELFARE AND PC CONTROL'},
