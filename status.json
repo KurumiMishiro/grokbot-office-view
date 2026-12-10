@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-10T14:07:42+09:00",
+ "generated_at": "2026-12-10T14:47:20+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -13,8 +13,8 @@
     "shape": "blob",
     "color": "black"
    },
-   "state": "idle",
-   "last_active": "2026-12-10T13:26:19+09:00",
+   "state": "working",
+   "last_active": "2026-12-10T14:07:42+09:00",
    "note": ""
   },
   {
@@ -83,7 +83,7 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "working",
+   "state": "idle",
    "last_active": "2026-12-10T13:40:00+09:00",
    "note": ""
   },
@@ -124,7 +124,7 @@
   "count_24h": 1
  },
  "assets": {
-  "pct": 14.6
+  "pct": 14.5
  },
  "usage": {
   "percent": 35.1,
@@ -142,18 +142,6 @@
   "nojiru"
  ],
  "activity": [
-  {
-   "t": "03:06",
-   "who": "オシリス見守り",
-   "key": "mimamori",
-   "text": "が作業を開始"
-  },
-  {
-   "t": "03:43",
-   "who": "オシリス",
-   "key": "osiris",
-   "text": "がひと休み"
-  },
   {
    "t": "03:43",
    "who": "オシリス見守り",
@@ -213,6 +201,18 @@
    "who": "パトラ",
    "key": "muse",
    "text": "から連絡 → オシリス → 見守り"
+  },
+  {
+   "t": "14:47",
+   "who": "GrokBot",
+   "key": "grokbot",
+   "text": "が作業を開始"
+  },
+  {
+   "t": "14:47",
+   "who": "オシリス",
+   "key": "osiris",
+   "text": "がひと休み"
   }
  ]
 }
