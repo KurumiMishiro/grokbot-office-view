@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-12T02:36:50+09:00",
+ "generated_at": "2026-12-12T03:20:10+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-12T02:24:45+09:00",
+   "last_active": "2026-12-12T03:20:09+09:00",
    "note": ""
   },
   {
@@ -83,7 +83,7 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "working",
+   "state": "idle",
    "last_active": "2026-12-12T02:36:39+09:00",
    "note": ""
   },
@@ -97,7 +97,7 @@
     "shape": "flower",
     "color": "orange"
    },
-   "state": "working",
+   "state": "idle",
    "last_active": "2026-12-12T02:36:48+09:00",
    "note": "運用中"
   },
@@ -127,9 +127,9 @@
   "pct": 14.4
  },
  "usage": {
-  "percent": 82.8,
+  "percent": 83.0,
   "reset": "2026-12-15T07:21:00+09:00",
-  "checked": "2026-12-12T00:15:59+09:00"
+  "checked": "2026-12-12T03:20:06+09:00"
  },
  "order": [
   "grokbot",
@@ -169,6 +169,20 @@
    "who": "オシリス見守り",
    "key": "mimamori",
    "text": "が作業を開始"
+  },
+  {
+   "t": "03:20",
+   "ts": "2026-12-12T03:20:10+09:00",
+   "who": "オシリス",
+   "key": "osiris",
+   "text": "がひと休み"
+  },
+  {
+   "t": "03:20",
+   "ts": "2026-12-12T03:20:10+09:00",
+   "who": "オシリス見守り",
+   "key": "mimamori",
+   "text": "がひと休み"
   }
  ]
 }
