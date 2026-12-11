@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-11T15:45:06+09:00",
+ "generated_at": "2026-12-11T16:14:57+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-11T15:34:58+09:00",
+   "last_active": "2026-12-11T15:57:57+09:00",
    "note": ""
   },
   {
@@ -121,10 +121,10 @@
   "last_sent": "2026-12-10T15:50:00+09:00",
   "kind": "連絡",
   "level": 1,
-  "count_24h": 1
+  "count_24h": 0
  },
  "assets": {
-  "pct": 14.4
+  "pct": 14.3
  },
  "usage": {
   "percent": 80.0,
