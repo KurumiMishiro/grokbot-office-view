@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-12T16:47:49+09:00",
+ "generated_at": "2026-12-12T16:52:52+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-12T16:39:03+09:00",
+   "last_active": "2026-12-12T16:47:49+09:00",
    "note": ""
   },
   {
@@ -83,8 +83,8 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "idle",
-   "last_active": "2026-12-12T15:29:00+09:00",
+   "state": "working",
+   "last_active": "2026-12-12T16:51:06+09:00",
    "note": ""
   },
   {
@@ -162,6 +162,13 @@
    "who": "パトラ",
    "key": "muse",
    "text": "から連絡 → オシリス → 見守り"
+  },
+  {
+   "t": "16:52",
+   "ts": "2026-12-12T16:52:52+09:00",
+   "who": "オシリス",
+   "key": "osiris",
+   "text": "が作業を開始"
   }
  ]
 }
