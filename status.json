@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-14T13:46:52+09:00",
+ "generated_at": "2026-12-14T14:25:19+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-14T13:39:28+09:00",
+   "last_active": "2026-12-14T14:18:38+09:00",
    "note": ""
   },
   {
@@ -41,8 +41,8 @@
     "shape": "house",
     "color": "gray"
    },
-   "state": "working",
-   "last_active": "2026-12-14T13:18:58+09:00",
+   "state": "idle",
+   "last_active": "2026-12-14T13:43:21+09:00",
    "note": ""
   },
   {
@@ -162,6 +162,13 @@
    "who": "商品探索リサーチ",
    "key": "shohin",
    "text": "が作業を開始"
+  },
+  {
+   "t": "14:25",
+   "ts": "2026-12-14T14:25:19+09:00",
+   "who": "商品探索リサーチ",
+   "key": "shohin",
+   "text": "がひと休み"
   }
  ]
 }
