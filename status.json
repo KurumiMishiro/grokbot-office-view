@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-15T16:23:09+09:00",
+ "generated_at": "2026-12-15T16:52:06+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-15T16:14:40+09:00",
+   "last_active": "2026-12-15T16:47:06+09:00",
    "note": ""
   },
   {
@@ -83,7 +83,7 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "working",
+   "state": "idle",
    "last_active": "2026-12-15T16:09:42+09:00",
    "note": ""
   },
@@ -121,7 +121,7 @@
   "last_sent": "2026-12-14T16:50:00+09:00",
   "kind": "連絡",
   "level": 1,
-  "count_24h": 2
+  "count_24h": 0
  },
  "assets": {
   "pct": 14.3
@@ -189,6 +189,13 @@
    "ts": "2026-12-15T16:23:09+09:00",
    "who": "商品探索リサーチ",
    "key": "shohin",
+   "text": "がひと休み"
+  },
+  {
+   "t": "16:52",
+   "ts": "2026-12-15T16:52:06+09:00",
+   "who": "オシリス",
+   "key": "osiris",
    "text": "がひと休み"
   }
  ]
