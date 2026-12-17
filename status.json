@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-18T00:10:38+09:00",
+ "generated_at": "2026-12-18T00:15:40+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-18T00:04:50+09:00",
+   "last_active": "2026-12-18T00:15:37+09:00",
    "note": ""
   },
   {
@@ -129,7 +129,7 @@
  "usage": {
   "percent": 22.8,
   "reset": "2026-12-22T07:21:00+09:00",
-  "checked": "2026-12-17T21:14:38+09:00"
+  "checked": "2026-12-18T00:15:31+09:00"
  },
  "order": [
   "grokbot",
