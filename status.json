@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-19T07:40:21+09:00",
+ "generated_at": "2026-12-19T08:47:13+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-19T07:30:57+09:00",
+   "last_active": "2026-12-19T08:40:50+09:00",
    "note": ""
   },
   {
@@ -83,8 +83,8 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "idle",
-   "last_active": "2026-12-19T06:57:11+09:00",
+   "state": "working",
+   "last_active": "2026-12-19T08:22:00+09:00",
    "note": ""
   },
   {
@@ -183,6 +183,13 @@
    "who": "オシリス見守り",
    "key": "mimamori",
    "text": "がひと休み"
+  },
+  {
+   "t": "08:47",
+   "ts": "2026-12-19T08:47:13+09:00",
+   "who": "オシリス",
+   "key": "osiris",
+   "text": "が作業を開始"
   }
  ]
 }
