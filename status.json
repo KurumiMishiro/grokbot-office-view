@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-19T15:15:55+09:00",
+ "generated_at": "2026-12-19T17:16:48+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-19T15:15:54+09:00",
+   "last_active": "2026-12-19T17:04:34+09:00",
    "note": ""
   },
   {
@@ -120,7 +120,7 @@
   "name": "パトラ",
   "last_sent": "2026-12-19T11:09:00+09:00",
   "kind": "連絡",
-  "level": 2,
+  "level": 1,
   "count_24h": 3
  },
  "assets": {
