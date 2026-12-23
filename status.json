@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-24T03:22:00+09:00",
+ "generated_at": "2026-12-24T04:34:49+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-24T03:21:56+09:00",
+   "last_active": "2026-12-24T04:29:49+09:00",
    "note": ""
   },
   {
@@ -84,7 +84,7 @@
     "color": "red"
    },
    "state": "idle",
-   "last_active": "2026-12-23T23:51:00+09:00",
+   "last_active": "2026-12-24T02:49:00+09:00",
    "note": ""
   },
   {
@@ -124,7 +124,7 @@
   "count_24h": 0
  },
  "assets": {
-  "pct": 19.3
+  "pct": 19.4
  },
  "usage": {
   "percent": 8.2,
