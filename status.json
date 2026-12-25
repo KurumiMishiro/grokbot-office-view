@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-25T12:16:31+09:00",
+ "generated_at": "2026-12-25T15:15:46+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-25T12:16:26+09:00",
+   "last_active": "2026-12-25T15:15:43+09:00",
    "note": ""
   },
   {
@@ -84,7 +84,7 @@
     "color": "red"
    },
    "state": "idle",
-   "last_active": "2026-12-25T11:05:00+09:00",
+   "last_active": "2026-12-25T14:01:00+09:00",
    "note": ""
   },
   {
@@ -129,7 +129,7 @@
  "usage": {
   "percent": 8.8,
   "reset": "2026-12-29T07:21:00+09:00",
-  "checked": "2026-12-25T12:16:21+09:00"
+  "checked": "2026-12-25T15:15:37+09:00"
  },
  "order": [
   "grokbot",
@@ -141,13 +141,5 @@
   "mimamori",
   "nojiru"
  ],
- "activity": [
-  {
-   "t": "12:11",
-   "ts": "2026-12-25T12:11:37+09:00",
-   "who": "GrokBot Office",
-   "key": "",
-   "text": "が開店しました"
-  }
- ]
+ "activity": []
 }
