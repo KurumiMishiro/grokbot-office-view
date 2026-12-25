@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-25T18:56:46+09:00",
+ "generated_at": "2026-12-25T19:31:50+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-25T18:51:46+09:00",
+   "last_active": "2026-12-25T19:26:50+09:00",
    "note": ""
   },
   {
@@ -83,7 +83,7 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "working",
+   "state": "idle",
    "last_active": "2026-12-25T18:49:00+09:00",
    "note": ""
   },
@@ -124,7 +124,7 @@
   "count_24h": 1
  },
  "assets": {
-  "pct": 19.9
+  "pct": 20.0
  },
  "usage": {
   "percent": 8.8,
@@ -168,6 +168,13 @@
    "ts": "2026-12-25T18:56:46+09:00",
    "who": "オシリス見守り",
    "key": "mimamori",
+   "text": "がひと休み"
+  },
+  {
+   "t": "19:31",
+   "ts": "2026-12-25T19:31:50+09:00",
+   "who": "オシリス",
+   "key": "osiris",
    "text": "がひと休み"
   }
  ]
