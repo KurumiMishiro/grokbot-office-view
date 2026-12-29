@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-29T10:42:20+09:00",
+ "generated_at": "2026-12-29T11:10:45+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-29T10:34:31+09:00",
+   "last_active": "2026-12-29T11:05:45+09:00",
    "note": ""
   },
   {
@@ -27,8 +27,8 @@
     "shape": "tablet",
     "color": "green"
    },
-   "state": "idle",
-   "last_active": "2026-12-22T11:12:16+09:00",
+   "state": "working",
+   "last_active": "2026-12-29T11:07:42+09:00",
    "note": ""
   },
   {
@@ -183,6 +183,13 @@
    "who": "オシリス",
    "key": "osiris",
    "text": "がひと休み"
+  },
+  {
+   "t": "11:10",
+   "ts": "2026-12-29T11:10:45+09:00",
+   "who": "使用量節約経理",
+   "key": "keiri",
+   "text": "が作業を開始"
   }
  ]
 }
