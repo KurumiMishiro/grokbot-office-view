@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2026-12-30T20:40:52+09:00",
+ "generated_at": "2026-12-30T20:55:55+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2026-12-30T20:35:52+09:00",
+   "last_active": "2026-12-30T20:50:55+09:00",
    "note": ""
   },
   {
@@ -83,8 +83,8 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "idle",
-   "last_active": "2026-12-30T20:00:26+09:00",
+   "state": "working",
+   "last_active": "2026-12-30T20:54:00+09:00",
    "note": ""
   },
   {
@@ -204,6 +204,13 @@
    "who": "オシリス",
    "key": "osiris",
    "text": "がひと休み"
+  },
+  {
+   "t": "20:55",
+   "ts": "2026-12-30T20:55:55+09:00",
+   "who": "オシリス",
+   "key": "osiris",
+   "text": "が作業を開始"
   }
  ]
 }
