@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2027-01-01T01:55:34+09:00",
+ "generated_at": "2027-01-01T02:32:15+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2027-01-01T01:50:34+09:00",
+   "last_active": "2027-01-01T02:27:15+09:00",
    "note": ""
   },
   {
@@ -97,7 +97,7 @@
     "shape": "flower",
     "color": "orange"
    },
-   "state": "working",
+   "state": "idle",
    "last_active": "2027-01-01T01:51:24+09:00",
    "note": "運用中"
   },
@@ -176,6 +176,13 @@
    "who": "オシリス見守り",
    "key": "mimamori",
    "text": "が作業を開始"
+  },
+  {
+   "t": "02:32",
+   "ts": "2027-01-01T02:32:16+09:00",
+   "who": "オシリス見守り",
+   "key": "mimamori",
+   "text": "がひと休み"
   }
  ]
 }
