@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2027-01-02T13:06:01+09:00",
+ "generated_at": "2027-01-02T14:52:27+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2027-01-02T12:57:44+09:00",
+   "last_active": "2027-01-02T14:46:28+09:00",
    "note": ""
   },
   {
@@ -83,8 +83,8 @@
     "shape": "sparkle",
     "color": "red"
    },
-   "state": "idle",
-   "last_active": "2027-01-02T11:22:00+09:00",
+   "state": "working",
+   "last_active": "2027-01-02T14:16:00+09:00",
    "note": ""
   },
   {
@@ -148,6 +148,13 @@
    "who": "GrokBot Office",
    "key": "",
    "text": "が開店しました"
+  },
+  {
+   "t": "14:52",
+   "ts": "2027-01-02T14:52:28+09:00",
+   "who": "オシリス",
+   "key": "osiris",
+   "text": "が作業を開始"
   }
  ]
 }
