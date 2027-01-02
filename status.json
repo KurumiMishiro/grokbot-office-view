@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generated_at": "2027-01-02T18:13:43+09:00",
+ "generated_at": "2027-01-02T19:46:22+09:00",
  "interval_min": 30,
  "bots": [
   {
@@ -14,7 +14,7 @@
     "color": "black"
    },
    "state": "working",
-   "last_active": "2027-01-02T18:13:39+09:00",
+   "last_active": "2027-01-02T19:31:49+09:00",
    "note": ""
   },
   {
@@ -120,7 +120,7 @@
   "name": "パトラ",
   "last_sent": "2026-12-30T19:39:00+09:00",
   "kind": "判断",
-  "level": 1,
+  "level": 0,
   "count_24h": 0
  },
  "assets": {
